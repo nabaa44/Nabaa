@@ -1,35 +1,40 @@
-
-clc;
-clear;
-
-A = [10 -1 2;
-    -1 11 -1;
-     2 -1 10];
-
-b = [6; 25; -11];
-
+% Step 2: Find D and R
 D = diag(diag(A));
 R = A - D;
 
-x = zeros(length(b),1);
+% Step 3: Calculate T and c
+T = -D\R;
+%or   T=-inv(D)*R
+c = D\b;
+%or   c=inv(D)*b
 
-tol = 0.0001;
-max_iter = 100;
+% Step 4: Check convergence
+rho = max(abs(eig(T)));
 
-for k = 1:max_iter
+disp('Spectral Radius = ');
+disp(rho);
 
-    x_new = D\(b - R*x);
+% Step 5: Initial guess
+x = [0; 0; 0];
 
-    if norm(x_new - x, inf) < tol
+% Step 6: Fixed Point Iteration
+tol = 1e-8;
+for k = 1:100
+    x_new = T*x + c;
+    error = norm(x_new - x, inf); %max Infinity norm
+    if error < tol
         break;
     end
-
     x = x_new;
-
 end
 
-disp('Solution:');
+% Step 7: Display solution
+disp('Final Solution = ');
 disp(x_new);
-
-disp('Number of iterations:');
+disp('Number of Iterations = ');
 disp(k);
+
+% Step 8: Compare with direct solution
+disp('Direct Solution = ');
+disp(A\b);
+
