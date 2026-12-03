@@ -1,13 +1,35 @@
-filename = input("Enter file name: ")
-try:
-with open(filename, "r", encoding="utf-8") as file:
-content = file.read()
-except FileNotFoundError:
-print("File not found.")
-else:
-num_chars = len(content)
-num_words = len(content.split())
-num_lines = len(content.splitlines())
-print("Characters:", num_chars)
-print("Words:", num_words)
-print("Lines:", num_lines
+
+clc;
+clear;
+
+A = [10 -1 2;
+    -1 11 -1;
+     2 -1 10];
+
+b = [6; 25; -11];
+
+D = diag(diag(A));
+R = A - D;
+
+x = zeros(length(b),1);
+
+tol = 0.0001;
+max_iter = 100;
+
+for k = 1:max_iter
+
+    x_new = D\(b - R*x);
+
+    if norm(x_new - x, inf) < tol
+        break;
+    end
+
+    x = x_new;
+
+end
+
+disp('Solution:');
+disp(x_new);
+
+disp('Number of iterations:');
+disp(k);
