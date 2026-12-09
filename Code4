@@ -1,16 +1,16 @@
+import pandas as pd
 
+# Create sample data
+data = {
+    "name": ["Ahmed", "Sara", "Ali", "Fatima", "Omar", "Layla"],
+    "age": [20, 22, 19, 21, 23, 20],
+    "gpa": [3.75, 3.90, 3.50, 3.80, 3.60, 3.70],
+    "department": ["CS", "CS", "Math", "Math", "CS", "Math"]
+}
 
-import datetime
+df = pd.DataFrame(data)
 
-now = datetime.datetime.now()
+df.to_csv("students.csv", index=False)
 
-print("Current date and time:", now)
-print("Today's date:", datetime.date.today())
-
-# Create a specific date
-date_obj = datetime.datetime(2025, 12, 25)
-print("Christmas 2025:", date_obj)
-
-# Formatting dates
-print("Formatted date:", now.strftime("%Y-%m-%d %H:%M:%S"))
-print("Year:", now.year, "Month:", now.month)
+print("File students.csv created.")
+print(df)
