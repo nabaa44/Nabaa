@@ -1,40 +1,10 @@
-% Step 2: Find D and R
-D = diag(diag(A));
-R = A - D;
 
-% Step 3: Calculate T and c
-T = -D\R;
-%or   T=-inv(D)*R
-c = D\b;
-%or   c=inv(D)*b
+import math
 
-% Step 4: Check convergence
-rho = max(abs(eig(T)));
+print("Pi:", math.pi)
+print("Square root of 16:", math.sqrt(16))
+print("5^3:", math.pow(5, 3))
+print("Ceiling of 3.7:", math.ceil(3.7))
+print("Floor of 3.7:", math.floor(3.7))
 
-disp('Spectral Radius = ');
-disp(rho);
-
-% Step 5: Initial guess
-x = [0; 0; 0];
-
-% Step 6: Fixed Point Iteration
-tol = 1e-8;
-for k = 1:100
-    x_new = T*x + c;
-    error = norm(x_new - x, inf); %max Infinity norm
-    if error < tol
-        break;
-    end
-    x = x_new;
-end
-
-% Step 7: Display solution
-disp('Final Solution = ');
-disp(x_new);
-disp('Number of Iterations = ');
-disp(k);
-
-% Step 8: Compare with direct solution
-disp('Direct Solution = ');
-disp(A\b);
 
