@@ -50,3 +50,23 @@ print(df[df["department"] == "CS"])
 # CS students with GPA > 3.7
 print("\nCS students with GPA > 3.7:")
 print(df[(df["department"] == "CS") & (df["gpa"] > 3.7)])
+
+&&&&**&&&&&&&&&&&&&**&&&&&
+import pandas as pd
+
+df = pd.read_csv("students.csv")
+
+# Add a "status" column
+df["status"] = df["gpa"].apply(
+    lambda x: "Excellent" if x >= 3.8 else "Good"
+)
+
+# Sort by GPA (highest first)
+df_sorted = df.sort_values("gpa", ascending=False)
+
+print(df_sorted)
+
+# Save sorted data
+df_sorted.to_csv("students_sorted.csv", index=False)
+
+print("\nSorted data saved to students_sorted.csv")
