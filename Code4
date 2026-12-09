@@ -1,10 +1,16 @@
 
-import math
 
-print("Pi:", math.pi)
-print("Square root of 16:", math.sqrt(16))
-print("5^3:", math.pow(5, 3))
-print("Ceiling of 3.7:", math.ceil(3.7))
-print("Floor of 3.7:", math.floor(3.7))
+import datetime
 
+now = datetime.datetime.now()
 
+print("Current date and time:", now)
+print("Today's date:", datetime.date.today())
+
+# Create a specific date
+date_obj = datetime.datetime(2025, 12, 25)
+print("Christmas 2025:", date_obj)
+
+# Formatting dates
+print("Formatted date:", now.strftime("%Y-%m-%d %H:%M:%S"))
+print("Year:", now.year, "Month:", now.month)
