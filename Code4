@@ -33,3 +33,20 @@ print(df.dtypes)
 
 print("\nStatistical summary:")
 print(df.describe())
+
+$$$$$€$$$$$$$$$$%%%%
+import pandas as pd
+
+df = pd.read_csv("students.csv")
+
+# Students with GPA > 3.7
+print("Students with GPA > 3.7:")
+print(df[df["gpa"] > 3.7])
+
+# CS students
+print("\nCS students:")
+print(df[df["department"] == "CS"])
+
+# CS students with GPA > 3.7
+print("\nCS students with GPA > 3.7:")
+print(df[(df["department"] == "CS") & (df["gpa"] > 3.7)])
