@@ -14,3 +14,22 @@ df.to_csv("students.csv", index=False)
 
 print("File students.csv created.")
 print(df)
+/////////////////_//_//_///_////
+import pandas as pd
+
+# Read the CSV file
+df = pd.read_csv("students.csv")
+
+# Explore
+print("Shape:", df.shape)
+
+print("\nFirst 3 rows:")
+print(df.head(3))
+
+print("\nColumn names:", list(df.columns))
+
+print("\nData types:")
+print(df.dtypes)
+
+print("\nStatistical summary:")
+print(df.describe())
